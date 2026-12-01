@@ -1,0 +1,32 @@
+{
+  "note": "Simplified for learning. Real activity overlaps in time and uses many more areas. Not yet expert reviewed.",
+  "tours": [
+    { "id": "word", "title": "Hear a word and say it", "steps": [
+      { "region": "medulla", "side": "M", "text": "Sound signals from the ears enter the brainstem here, where the medulla meets the pons, then travel upward." },
+      { "region": "transverse-temporal", "side": "L", "text": "The primary auditory cortex sorts the sound by pitch and timing." },
+      { "region": "superior-temporal", "side": "L", "text": "Nearby cortex picks out speech sounds and syllables." },
+      { "region": "middle-temporal", "side": "L", "text": "The sound is linked to what the word means." },
+      { "region": "pars-opercularis", "side": "L", "text": "To answer, the frontal lobe helps plan the order of speech sounds." },
+      { "region": "precentral", "side": "L", "text": "Motor cortex drives the lips, tongue and voice." },
+      { "region": "cerebellum", "side": "R", "text": "The cerebellum keeps the movements smooth and well timed." }
+    ] },
+    { "id": "catch", "title": "Catch a ball", "steps": [
+      { "region": "thalamus", "side": "L", "text": "Signals from the eyes pass through the visual part of the thalamus." },
+      { "region": "pericalcarine", "side": "L", "text": "The primary visual cortex detects edges and movement." },
+      { "region": "superior-parietal", "side": "L", "text": "The parietal lobe works out where the ball is compared with your hand." },
+      { "region": "caudal-middle-frontal", "side": "L", "text": "Premotor cortex prepares the reach." },
+      { "region": "putamen", "side": "L", "text": "The basal ganglia help release this movement and hold back others." },
+      { "region": "precentral", "side": "L", "text": "Motor cortex sends the command to the right arm and hand." },
+      { "region": "cerebellum", "side": "R", "text": "The cerebellum corrects errors during the reach and learns for next time." },
+      { "region": "postcentral", "side": "L", "text": "Touch cortex reports the ball landing in your hand." }
+    ] },
+    { "id": "memory", "title": "Make a memory", "steps": [
+      { "region": "lateral-occipital", "side": "L", "text": "You see something new. Visual areas build its shape." },
+      { "region": "fusiform", "side": "R", "text": "If it is a face, areas here help recognize who it is." },
+      { "region": "amygdala", "side": "L", "text": "If it matters emotionally, the amygdala helps make it stand out." },
+      { "region": "entorhinal", "side": "L", "text": "Information funnels through the entorhinal cortex." },
+      { "region": "hippocampus", "side": "L", "text": "The hippocampus binds the parts of the event together." },
+      { "region": "posterior-cingulate", "side": "L", "text": "Later, recalling it involves inner areas such as this one." }
+    ] }
+  ]
+}

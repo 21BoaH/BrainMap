@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Brain Explorer</title>
+  <meta name="description" content="Turn, open and click a realistic 3D human brain to learn what each part does.">
+  <meta name="theme-color" content="#1b3630">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+  { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/", "three-mesh-bvh": "./vendor/three-mesh-bvh.js" } }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#search">Skip to the list of parts</a>
+  <p class="sr" id="live" role="status"></p>
+
+  <main class="stage">
+    <canvas id="scene" role="img" aria-label="3D model of a human brain. Every part is also in the list of parts."></canvas>
+
+    <svg class="leader" id="leader" aria-hidden="true" hidden><path id="leadEdge"/><path id="leadPath"/><circle id="leadDot" r="4.5"/></svg>
+    <div class="label" id="label" aria-hidden="true" hidden></div>
+    <div class="tip" id="tip" aria-hidden="true" hidden></div>
+
+    <svg class="compass" id="compass" viewBox="-44 -44 88 88" aria-hidden="true"><circle r="36"/></svg>
+
+    <div class="loading" id="loading" role="status">
+      <p id="loadText">Loading the brain</p>
+      <progress id="loadBar" max="1" value="0" aria-label="Loading progress"></progress>
+      <button id="retry" class="btn" hidden>Try again</button>
+    </div>
+    <div class="notice" id="notice" hidden><span id="noticeText" role="status"></span><button id="unreveal">Put it back</button></div>
+
+    <div class="dock" id="dock">
+      <div class="tray" id="tray" hidden></div>
+      <div class="dock-row" role="toolbar" aria-label="View controls">
+        <button data-tray="view" aria-expanded="false" aria-controls="tray"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></svg><span>Turn</span></button>
+        <button data-tray="layers" aria-expanded="false" aria-controls="tray"><svg viewBox="0 0 24 24"><path d="m12 4 9 5-9 5-9-5zM3 14l9 5 9-5"/></svg><span>Layers</span></button>
+        <button data-tray="cut" aria-expanded="false" aria-controls="tray"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 6.5A7 7 0 0 0 8 17.5M16 6.5a7 7 0 0 1 0 11"/></svg><span>Cut</span></button>
+        <button data-tray="spread" aria-expanded="false" aria-controls="tray"><svg viewBox="0 0 24 24"><path d="M9 9 4 4m0 4V4h4M15 9l5-5m-4 0h4v4M9 15l-5 5m4 0H4v-4M15 15l5 5m0-4v4h-4"/></svg><span>Spread</span></button>
+        <button id="colorBtn" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="9" cy="9.5" r="5"/><circle cx="15" cy="9.5" r="5"/><circle cx="12" cy="15" r="5"/></svg><span>Colors</span></button>
+        <i class="rule" aria-hidden="true"></i>
+        <button id="fullBtn" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg><span>Full view</span></button>
+        <button id="resetBtn"><svg viewBox="0 0 24 24"><path d="M4 5v5h5M4.6 10A8 8 0 1 1 4 14"/></svg><span>Reset</span></button>
+      </div>
+    </div>
+  </main>
+
+  <div class="sheet" id="sheet" data-height="half" data-tab="info">
+    <button class="grip" id="grip" aria-label="Resize the panel"><span></span></button>
+    <div class="sheet-tabs" role="tablist" aria-label="Panel">
+      <button role="tab" id="tabParts" aria-controls="index" aria-selected="false">Parts</button>
+      <button role="tab" id="tabInfo" aria-controls="panel" aria-selected="true">Info</button>
+    </div>
+
+    <nav class="index" id="index" aria-label="Brain parts">
+      <div class="index-head">
+        <h1><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 6c-3.2-1.7-6.4.4-6.4 3.2-2.8.6-3.9 3.8-2.2 6-1.7 2.6-.2 5.8 2.6 6 .4 3.2 3.9 4.9 6 3.2zM17 6c3.2-1.7 6.4.4 6.4 3.2 2.8.6 3.9 3.8 2.2 6 1.7 2.6.2 5.8-2.6 6-.4 3.2-3.9 4.9-6 3.2z"/></svg>Brain Explorer</h1>
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+          <input id="search" type="search" placeholder="Search, like memory" aria-label="Find a part or what it does" autocomplete="off" spellcheck="false">
+        </div>
+        <p class="count" id="count" role="status"></p>
+      </div>
+      <div id="list"></div>
+    </nav>
+
+    <section class="panel" id="panel" aria-label="Information" tabindex="-1"></section>
+  </div>
+
+  <noscript><p class="nojs">This page needs JavaScript to show the brain.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+{
+ "note": "Millimetres. Atlas structure mapped onto this brain, compared with the same structure measured in this brain.",
+ "structures": {
+  "thalamus L": {
+   "centre": 0.73,
+   "surface": 1.8,
+   "used": true
+  },
+  "putamen L": {
+   "centre": 1.64,
+   "surface": 1.09,
+   "used": true
+  },
+  "caudate L": {
+   "centre": 1.97,
+   "surface": 1.39,
+   "used": false
+  },
+  "pallidum L": {
+   "centre": 3.49,
+   "surface": 1.97,
+   "used": true
+  },
+  "amygdala L": {
+   "centre": 3.27,
+   "surface": 0.86,
+   "used": true
+  },
+  "hippocampus L": {
+   "centre": 1.89,
+   "surface": 1.33,
+   "used": false
+  },
+  "accumbens L": {
+   "centre": 3.28,
+   "surface": 2.39,
+   "used": true
+  },
+  "thalamus R": {
+   "centre": 1.7,
+   "surface": 1.62,
+   "used": true
+  },
+  "putamen R": {
+   "centre": 1.34,
+   "surface": 0.9,
+   "used": true
+  },
+  "caudate R": {
+   "centre": 1.04,
+   "surface": 1.36,
+   "used": false
+  },
+  "pallidum R": {
+   "centre": 3.08,
+   "surface": 2.09,
+   "used": true
+  },
+  "amygdala R": {
+   "centre": 3.26,
+   "surface": 0.77,
+   "used": true
+  },
+  "hippocampus R": {
+   "centre": 1.71,
+   "surface": 1.33,
+   "used": false
+  },
+  "accumbens R": {
+   "centre": 2.85,
+   "surface": 1.8,
+   "used": true
+  },
+  "third ventricle": {
+   "centre": 3.45,
+   "surface": 1.12,
+   "used": true
+  },
+  "fourth ventricle": {
+   "centre": 3.41,
+   "surface": 1.53,
+   "used": false
+  }
+ },
+ "leftOut": {
+  "thalamus": 4.81,
+  "pallidum": 4.1,
+  "third ventricle": 3.77,
+  "amygdala": 6.04,
+  "accumbens": 5.01
+ },
+ "determinant": 0.923,
+ "axisScale": [
+  1.085,
+  0.934,
+  0.938
+ ],
+ "parts": {
+  "hypothalamus__L": {
+   "movedMm": [
+    0,
+    0,
+    0
+   ],
+   "triangles": 16292,
+   "volumeMm3": 964,
+   "centre": [
+    -5.5,
+    -7.9,
+    -23
+   ],
+   "distanceMm": {
+    "ventral DC L": 0,
+    "ventral DC R": 0.2,
+    "brainstem": 6,
+    "third ventricle": 0,
+    "thalamus L": 0.2,
+    "thalamus R": 5.6,
+    "CC posterior": 18.9,
+    "fourth ventricle": 13.8,
+    "left hemisphere": 0,
+    "right hemisphere": 0.1
+   },
+   "share": {
+    "ventral DC L": 0.54,
+    "third ventricle": 0.04,
+    "left hemisphere": 0.6
+   }
+  },
+  "hypothalamus__R": {
+   "movedMm": [
+    0,
+    0,
+    0
+   ],
+   "triangles": 16484,
+   "volumeMm3": 971,
+   "centre": [
+    3.2,
+    -8,
+    -23
+   ],
+   "distanceMm": {
+    "ventral DC L": 0,
+    "ventral DC R": 0,
+    "brainstem": 5.9,
+    "third ventricle": 0,
+    "thalamus L": 5.1,
+    "thalamus R": 0.7,
+    "CC posterior": 19.4,
+    "fourth ventricle": 13.6,
+    "left hemisphere": 0,
+    "right hemisphere": 0
+   },
+   "share": {
+    "ventral DC R": 0.53,
+    "third ventricle": 0.11,
+    "right hemisphere": 0.59
+   }
+  },
+  "substantia-nigra__L": {
+   "movedMm": [
+    0,
+    0,
+    0
+   ],
+   "triangles": 6916,
+   "volumeMm3": 236,
+   "centre": [
+    -11.5,
+    -21,
+    -23.1
+   ],
+   "distanceMm": {
+    "ventral DC L": 0,
+    "ventral DC R": 7.7,
+    "brainstem": 0,
+    "third ventricle": 7.8,
+    "thalamus L": 5.6,
+    "thalamus R": 14.2,
+    "CC posterior": 20.1,
+    "fourth ventricle": 14.1,
+    "left hemisphere": 0,
+    "right hemisphere": 7.3
+   },
+   "share": {
+    "ventral DC L": 0.89,
+    "brainstem": 0.11,
+    "left hemisphere": 0.89
+   }
+  },
+  "substantia-nigra__R": {
+   "movedMm": [
+    0,
+    0,
+    0
+   ],
+   "triangles": 6748,
+   "volumeMm3": 235,
+   "centre": [
+    9,
+    -20.4,
+    -23.6
+   ],
+   "distanceMm": {
+    "ventral DC L": 7.2,
+    "ventral DC R": 0,
+    "brainstem": 0,
+    "third ventricle": 7.1,
+    "thalamus L": 13.5,
+    "thalamus R": 6.8,
+    "CC posterior": 20.8,
+    "fourth ventricle": 13.8,
+    "left hemisphere": 7.1,
+    "right hemisphere": 0
+   },
+   "share": {
+    "ventral DC R": 0.87,
+    "brainstem": 0.13,
+    "right hemisphere": 0.87
+   }
+  },
+  "pineal__M": {
+   "movedMm": [
+    0,
+    0,
+    2.25
+   ],
+   "triangles": 4280,
+   "volumeMm3": 69,
+   "centre": [
+    -1.1,
+    -29.6,
+    -8.3
+   ],
+   "distanceMm": {
+    "ventral DC L": 3.6,
+    "ventral DC R": 4.7,
+    "brainstem": 0,
+    "third ventricle": 0.2,
+    "thalamus L": 2.3,
+    "thalamus R": 3.9,
+    "CC posterior": 2.2,
+    "fourth ventricle": 3.5,
+    "left hemisphere": 2.2,
+    "right hemisphere": 3.1
+   },
+   "share": {
+    "brainstem": 0.03
+   }
+  },
+  "optic-chiasm__M": {
+   "movedMm": [
+    0,
+    0,
+    0
+   ],
+   "triangles": 7760,
+   "volumeMm3": 370,
+   "centre": [
+    -2,
+    0,
+    -33.1
+   ],
+   "distanceMm": {
+    "ventral DC L": 2.8,
+    "ventral DC R": 2.3,
+    "brainstem": 13.8,
+    "third ventricle": 2.7,
+    "thalamus L": 13.1,
+    "thalamus R": 14.4,
+    "CC posterior": 35.2,
+    "fourth ventricle": 29.4,
+    "left hemisphere": 0,
+    "right hemisphere": 0
+   },
+   "share": {
+    "right hemisphere": 0.03
+   }
+  }
+ }
+}
