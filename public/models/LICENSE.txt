@@ -1,0 +1,17 @@
+brain-high.glb, brain-low.glb, cortex-distance.bin.gz
+  Derived from "Brain for Blender" by Anderson M. Winkler
+  https://brainder.org/research/brain-for-blender/
+  License: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+  These modified files carry the same license.
+  Changes: region labels moved onto the full surface, borders cut, meshes simplified, deep structures
+  smoothed, brainstem split by estimated planes, shading data added.
+
+atlas-parts.glb
+  Adapted from "3D Reference Organ for Brain, Female", v1.4, Human Reference Atlas,
+  by Kristen Browne and Heidi Schlehlein
+  https://cdn.humanatlas.io/digital-objects/ref-organ/brain-female/v1.4/
+  License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Based on the Allen Human Reference Atlas, 3D, 2020 (Ding et al.), RRID:SCR_017764.
+  Changes: fitted to another brain, smoothed and remeshed. Positions are approximate.
+
+Educational only. Not medical advice.
