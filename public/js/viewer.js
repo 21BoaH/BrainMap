@@ -88,9 +88,9 @@ export async function createViewer(canvas, { content, onHover, onPick, onProgres
 
   // ---------- state ----------
   const state = { cortex: 'solid', hemi: 'both', spread: 0, colors: 'natural', axis: null, pos: 0.5, sel: null, reveal: null };
-  let chosen = new Set(), hover = new Set(), tinted = new Set(), anchor = null, anchorPart = null, pulseAt = -1e9, pending = null, dirty = true, busy = true, tween = null, inset = { l: 0, r: 0, t: 0, b: 0 };
+  let chosen = new Set(), hover = new Set(), tinted = new Set(), anchor = null, anchorPart = null, dismissed = false, pulseAt = -1e9, pending = null, dirty = true, busy = true, tween = null, inset = { l: 0, r: 0, t: 0, b: 0 };
   const wake = () => { busy = true; dirty = true; }; // busy: some part is still easing
-  const choose = (sel) => { state.sel = sel; chosen = new Set(sel ? partsOf(sel.region, sel.side) : []); };
+  const choose = (sel) => { dismissed = false; state.sel = sel; chosen = new Set(sel ? partsOf(sel.region, sel.side) : []); };
 
   function modeOf(p, reveal = state.reveal) {
     if (chosen.has(p)) return 'solid';
@@ -395,10 +395,16 @@ export async function createViewer(canvas, { content, onHover, onPick, onProgres
     },
     view, focus, pick, hasMesh: (region) => partsOf(region).length > 0, isFitted: (region) => partsOf(region).some((p) => p.fitted), sidesOf: (region) => [...new Set(partsOf(region).map((p) => p.side))],
     clear() { choose(null); state.reveal = null; anchor = null; apply(); },
-    unreveal() { state.reveal = null; apply(); },
+    unreveal() { state.reveal = null; dismissed = true; apply(); },
     async set(change) {
       if (change.axis) { await slicer.ready(); change.spread = 0; }
-      const had = state.axis; Object.assign(state, change);
+      const had = state.axis, opened = () => !!state.axis || state.spread >= 0.15, before = opened(); Object.assign(state, change);
+      // A cut or a spread shows hidden parts by itself. When it ends, show the chosen part again, unless that was dismissed.
+      if (opened() && !before) state.reveal = null;
+      else if (before && !opened() && chosen.size && !dismissed) {
+        const list = [...chosen], v = bestView(state.sel.region, state.sel.side, list); state.reveal = v.reveal;
+        if (had && !('spread' in change)) fly(v.d, centreAll.clone().lerp(v.c, 0.3), fit() * clamp(0.62 + v.r * 0.5, 0.74, 1));
+      }
       if (change.axis && change.axis !== had) { state.reveal = null; fly({ x: V(1, 0.14, -0.2), y: V(-0.25, 1, -0.4), z: V(-0.28, 0.2, -1) }[change.axis], centreAll, fit()); }
       if ('pos' in change || 'spread' in change) movedAt = performance.now();
       if ('pos' in change) slidAt = movedAt;
